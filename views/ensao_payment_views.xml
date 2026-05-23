@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Action -->
+    <record id="action_ensao_payment" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">ensao.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Tree -->
+    <record id="view_ensao_payment_tree" model="ir.ui.view">
+        <field name="name">ensao.payment.tree</field>
+        <field name="model">ensao.payment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="request_id"/>
+                <field name="payment_date"/>
+                <field name="payment_method"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_ensao_payment_form" model="ir.ui.view">
+        <field name="name">ensao.payment.form</field>
+        <field name="model">ensao.payment</field>
+        <field name="arch" type="xml">
+            <form string="Payment">
+                <header>
+                    <button name="action_post" type="object" string="Post"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            class="btn-danger" invisible="state != 'draft'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <button name="%(ensao_payment.action_report_payment_receipt)d"
+                            type="action"
+                            string="Print Receipt"
+                            class="btn-secondary"
+                            invisible="state != 'posted'"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted,cancelled"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="request_id"/>
+                            <field name="payment_date"/>
+                        </group>
+                        <group>
+                            <field name="payment_method"/>
+                            <field name="transaction_ref"/>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+</odoo>

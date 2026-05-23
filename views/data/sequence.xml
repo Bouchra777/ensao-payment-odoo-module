@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_ensao_payment_request" model="ir.sequence">
+        <field name="name">ENSAO Payment Request</field>
+        <field name="code">ensao.payment.request</field>
+        <field name="prefix">PAY/</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

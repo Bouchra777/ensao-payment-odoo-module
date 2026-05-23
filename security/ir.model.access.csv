@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ensao_payment_request,access_ensao_payment_request,model_ensao_payment_request,,1,1,1,1
+access_ensao_mission_line,access_ensao_mission_line,model_ensao_mission_line,,1,1,1,1
+access_ensao_vacation_line,access_ensao_vacation_line,model_ensao_vacation_line,,1,1,1,1
+access_ensao_payment_user,ensao.payment user,model_ensao_payment,base.group_user,1,1,1,0

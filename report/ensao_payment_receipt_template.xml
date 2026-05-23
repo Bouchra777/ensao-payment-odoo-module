@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="report_payment_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 style="margin-bottom: 12px;">Payment Receipt</h2>
+
+                        <table class="table table-sm o_main_table" style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Receipt Ref</strong></td>
+                                    <td><span t-esc="o.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Payment Request</strong></td>
+                                    <td>
+                                        <span t-esc="o.request_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Payment Date</strong></td>
+                                    <td><span t-esc="o.payment_date"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Payment Method</strong></td>
+                                    <td><span t-esc="dict(o._fields['payment_method'].selection).get(o.payment_method)"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Amount Paid</strong></td>
+                                    <td>
+                                        <span t-esc="o.amount"/>
+                                        <span t-esc="o.currency_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.transaction_ref">
+                                    <td><strong>Transaction Ref</strong></td>
+                                    <td><span t-esc="o.transaction_ref"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Requester</strong></td>
+                                    <td><span t-esc="o.request_id.requester_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Status</strong></td>
+                                    <td><span t-esc="o.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="margin-top: 18px;">
+                            <p>
+                                This document certifies that the payment above has been processed for the referenced request.
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 32px; display: flex; justify-content: space-between;">
+                            <div>
+                                <strong>Finance Signature</strong>
+                                <div style="height: 60px;"></div>
+                            </div>
+                            <div style="text-align: right;">
+                                <strong>Date</strong>
+                                <div><span t-esc="o.payment_date"/></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

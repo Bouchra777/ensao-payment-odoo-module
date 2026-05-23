@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="group_ensao_payment_manager" model="res.groups">
+        <field name="name">ENSAO Payment / Manager</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="group_ensao_payment_finance" model="res.groups">
+        <field name="name">ENSAO Payment / Finance</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+</odoo>

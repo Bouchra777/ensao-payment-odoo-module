@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Action -->
+    <record id="action_ensao_payment_request" model="ir.actions.act_window">
+        <field name="name">Payment Requests</field>
+        <field name="res_model">ensao.payment.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Tree -->
+    <record id="view_ensao_payment_request_tree" model="ir.ui.view">
+        <field name="name">ensao.payment.request.tree</field>
+        <field name="model">ensao.payment.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Reference"/>
+                <field name="request_type" string="Type"/>
+                <field name="requester_id" string="Demandeur"/>
+                <field name="date_request" string="Date"/>
+                <field name="state"/>
+                <field name="total_amount" string="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_ensao_payment_request_form" model="ir.ui.view">
+        <field name="name">ensao.payment.request.form</field>
+        <field name="model">ensao.payment.request</field>
+        <field name="arch" type="xml">
+            <form string="Payment Request">
+                <header>
+                    <!-- Employee -->
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <!-- Manager -->
+                    <button name="action_manager_approve" type="object" string="Manager Approve"
+                            class="btn-primary"
+                            invisible="state != 'submitted'"
+                            groups="ensao_payment.group_ensao_payment_manager"/>
+
+                    <!-- Finance -->
+                    <button name="action_finance_approve" type="object" string="Finance Approve"
+                            class="btn-primary"
+                            invisible="state != 'manager_approved'"
+                            groups="ensao_payment.group_ensao_payment_finance"/>
+                
+                    <!-- Reject -->
+                    <button name="action_reject" type="object" string="Reject"
+                            class="btn-danger"
+                            invisible="state in ('paid','rejected')"
+                            groups="ensao_payment.group_ensao_payment_manager,ensao_payment.group_ensao_payment_finance"/>
+
+                    <!-- Reset -->
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"
+                            groups="ensao_payment.group_ensao_payment_manager,ensao_payment.group_ensao_payment_finance"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,manager_approved,finance_approved,paid,rejected"/>
+                </header>
+
+                <!-- Lock fields after draft -->
+                <sheet readonly="state != 'draft'">
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="request_type"/>
+                        </group>
+                        <group>
+                            <field name="requester_id" readonly="1"/>
+                            <field name="date_request"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Mission Lines" invisible="request_type != 'mission'">
+                            <field name="mission_line_ids">
+                                <tree editable="bottom" readonly="parent.state != 'draft'">
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="total_line" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Vacation Lines" invisible="request_type != 'vacation'">
+                            <field name="vacation_line_ids">
+                                <tree editable="bottom" readonly="parent.state != 'draft'">
+                                    <field name="description"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="total_line" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group>
+                        <field name="total_amount" readonly="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

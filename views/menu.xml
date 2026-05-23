@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Root menu (App) -->
+    <menuitem id="menu_ensao_payment_root"
+              name="ENSAO Payments"
+              sequence="10"
+              web_icon="ensao_payment,static/description/icon.png"/>
+
+    <!-- Payment Requests -->
+    <menuitem id="menu_ensao_payment_requests"
+              name="Payment Requests"
+              parent="menu_ensao_payment_root"
+              action="action_ensao_payment_request"
+              sequence="10"/>
+
+    <!-- Payments -->
+    <menuitem id="menu_ensao_payments"
+              name="Payments"
+              parent="menu_ensao_payment_root"
+              action="action_ensao_payment"
+              sequence="20"/>
+
+</odoo>
